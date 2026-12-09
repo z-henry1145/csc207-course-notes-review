@@ -101,3 +101,7 @@ The loanable item can determine availability from its link to the current loan. 
 **Alternative at step 2.** Another student has just reserved the slot. The system reports that the room is unavailable and lets the student choose another time. It creates no second reservation.
 
 **Another alternative at step 2.** The selected start time has passed since selection. The system explains why the request cannot proceed and asks the student to choose a future slot. It creates no reservation.
+
+## Chapter 9. SOLID in Java
+
+Calling the parent constructor lets a subclass establish the invariants that clients of the parent rely on. The constructor call alone cannot guarantee substitutability if an overridden method breaks its contract. Private fields protect those invariants from changes outside the class. A generic algorithm bounded by Comparable can accept new types with a suitable ordering, which illustrates the open/closed principle. An interface-typed field can let a high-level class depend on the operation it needs while a caller supplies the implementation, as in the Manager exercise.
