@@ -64,3 +64,5 @@ class SavingsAccount extends Account implements InterestBearing {
     }
 }
 ~~~
+
+The reverse exercise is the [vehicle class diagram](../plantuml/exercises/vehicles-uml-starter.puml). An electric car inherits the implementation of a car and implements the charging interface. Any vehicle must implement or inherit a concrete maximum-speed method before it can be instantiated.
