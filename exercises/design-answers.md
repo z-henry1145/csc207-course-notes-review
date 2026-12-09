@@ -105,3 +105,5 @@ The loanable item can determine availability from its link to the current loan. 
 ## Chapter 9. SOLID in Java
 
 Calling the parent constructor lets a subclass establish the invariants that clients of the parent rely on. The constructor call alone cannot guarantee substitutability if an overridden method breaks its contract. Private fields protect those invariants from changes outside the class. A generic algorithm bounded by Comparable can accept new types with a suitable ordering, which illustrates the open/closed principle. An interface-typed field can let a high-level class depend on the operation it needs while a caller supplies the implementation, as in the Manager exercise.
+
+The sample Report class mixes report content, file persistence and email delivery. Each changes for a different reason. Keep formatting in Report and give file writing and email delivery to separate components. A caller that selects a destination can work with a small output interface shared by those two components.
