@@ -79,3 +79,11 @@ The reverse exercise is the [vehicle class diagram](../plantuml/exercises/vehicl
 | Late fee | A balance on the member is sufficient for the stated waiver. A separate fee record would be useful if the specification required an audit history. |
 
 The [library class diagram](../plantuml/exercises/library-uml-starter.puml) assigns borrowing and hold checks to the loanable item. Member login uses the membership number. A librarian adds an item through the catalogue or asks the member account to clear an authorized fee.
+
+### Walk through a hold
+
+1. An authenticated member supplies the catalogue number. The catalogue returns the matching item.
+2. The member requests a hold on a borrowable item. The item checks for an active loan. A reference item cannot receive that request.
+3. If a loan is active, the item creates a hold for the member, appends it to its ordered queue and returns the hold confirmation. If the item is available, it leaves the queue unchanged and reports that it can be borrowed now.
+
+The loanable item can determine availability from its link to the current loan. This keeps the check beside the hold queue. Alternatively, a circulation register could index active loans by catalogue number. A register makes it easier to find all overdue loans, but claiming an item or placing a hold would then require coordination with that register. Keeping both an independent flag and a register would allow the two answers to disagree.
