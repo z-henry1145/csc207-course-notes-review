@@ -1,3 +1,14 @@
+# CSC207 exercise review
+
+This is a private study copy of the [submitted course fork](https://github.com/z-henry1145/207-course-notes). The work had already been completed when this copy was created. The commits on this branch were reconstructed by exercise for review. Their timestamps record when the review copy was assembled.
+
+- Browse the [original five commits](https://github.com/z-henry1145/csc207-course-notes-review/compare/8dbb627ee1e099ebbeefe52feec1d13b6459b74a...original-history) to see how the work was actually submitted and revised. The [original-history branch](https://github.com/z-henry1145/csc207-course-notes-review/tree/original-history) preserves the original commit IDs.
+- Browse the [review commits](https://github.com/z-henry1145/csc207-course-notes-review/compare/8dbb627ee1e099ebbeefe52feec1d13b6459b74a...main) to read one problem at a time. Exercises 10, 17 and 18 have separate commits for their two tasks. The design questions are also separated.
+- The last two review commits apply the original fixes for character-hash overflow and malformed triangle rows. Each includes its standalone regression check and a reference to the original commit.
+- Run the course suite with `mvn -Pexercises clean test`. Check the rectangle exercise with `mvn -Pexercises -pl exercises/ex05-cleanup checkstyle:check`.
+
+---
+
 # CSC207 Course Notes
 This repository contains various Markdown (MD) files as the course notes.
 
