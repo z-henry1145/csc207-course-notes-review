@@ -87,3 +87,17 @@ The [library class diagram](../plantuml/exercises/library-uml-starter.puml) assi
 3. If a loan is active, the item creates a hold for the member, appends it to its ordered queue and returns the hold confirmation. If the item is available, it leaves the queue unchanged and reports that it can be borrowed now.
 
 The loanable item can determine availability from its link to the current loan. This keeps the check beside the hold queue. Alternatively, a circulation register could index active loans by catalogue number. A register makes it easier to find all overdue loans, but claiming an item or placing a hold would then require coordination with that register. Keeping both an independent flag and a register would allow the two answers to disagree.
+
+### Reserve a campus study room
+
+**Primary actor.** A signed-in student wants to reserve one room for a particular time. The student has already selected the room, date and time. The trigger is the student’s request to confirm that selection.
+
+1. The student requests the selected reservation.
+2. The system checks that the slot can still be reserved and records the reservation as one operation.
+3. The system confirms the room, date and time to the student.
+
+**Success.** One reservation links the student to the selected room and time. An overlapping request cannot claim the same room.
+
+**Alternative at step 2.** Another student has just reserved the slot. The system reports that the room is unavailable and lets the student choose another time. It creates no second reservation.
+
+**Another alternative at step 2.** The selected start time has passed since selection. The system explains why the request cannot proceed and asks the student to choose a future slot. It creates no reservation.
