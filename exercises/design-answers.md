@@ -66,3 +66,16 @@ class SavingsAccount extends Account implements InterestBearing {
 ~~~
 
 The reverse exercise is the [vehicle class diagram](../plantuml/exercises/vehicles-uml-starter.puml). An electric car inherits the implementation of a car and implements the charging interface. Any vehicle must implement or inherit a concrete maximum-speed method before it can be instantiated.
+
+## Chapter 8. Library specification
+
+| Noun or phrase | Design decision |
+| --- | --- |
+| Item, book, DVD, reference-only item | Item holds the title and unique catalogue number. The book and DVD types use the same loan implementation with periods of 21 and 7 days. A reference item exposes no borrowing operation. |
+| Title, number, week | Title and catalogue number are item attributes. A week is a unit in the loan-period rule. |
+| Member, librarian | Both have a library identity. The member has a membership number and requests holds. The librarian registers items and authorizes fee waivers. |
+| Catalogue, library | The catalogue indexes items by number. The library names the overall system and adds no separate responsibility in this scenario. |
+| Loan, hold | A loan records the borrower and due date. A hold records its requester and position in the item’s queue, which still matters after the request ends. |
+| Late fee | A balance on the member is sufficient for the stated waiver. A separate fee record would be useful if the specification required an audit history. |
+
+The [library class diagram](../plantuml/exercises/library-uml-starter.puml) assigns borrowing and hold checks to the loanable item. Member login uses the membership number. A librarian adds an item through the catalogue or asks the member account to clear an authorized fee.
